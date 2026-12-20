@@ -3,6 +3,7 @@ const BANK = (window.BANK || []).slice().sort((a, b) => a.grade - b.grade || a.s
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');
+const LEVEL = { 5: 'CEFR A2 · GSE 30–41', 6: 'CEFR A2/B1 · GSE 33–42', 7: 'CEFR A2+/B1 · GSE 34–44', 8: 'CEFR A2+/B1 · GSE 41–50', 9: 'CEFR B1/B1+ · GSE 43–55', 10: 'CEFR B1+', 11: 'CEFR B1+/B2', 12: 'CEFR B2' };
 const SEC = { LST: 'الاستماع', RDG: 'القراءة', WRT: 'الكتابة', GRM: 'القواعد', VCB: 'المفردات', GRMVCB: 'القواعد والمفردات' };
 const EN = { LST: 'Listening', RDG: 'Reading', WRT: 'Writing', GRM: 'Grammar', VCB: 'Vocabulary', GRMVCB: 'Grammar / Vocabulary' };
 const WORDS = { 5: 'FIVE', 6: 'SIX', 7: 'SEVEN', 8: 'EIGHT', 9: 'NINE', 10: 'TEN', 11: 'ELEVEN', 12: 'TWELVE' };
@@ -362,7 +363,7 @@ function home(sub) {
   }
   app.innerHTML = hero + `<section class="band" id="grades"><div class="wrap">
   <h2 class="sec">اختر صفّك</h2>
-  <div class="grades">${gs.map(g => `<div class="gc" style="--c:${GCOL[g]}"><div class="top"><span class="num">${g}</span><div><h3>الصف ${NAMES[g]}</h3></div></div><div class="ps">${links(g)}</div></div>`).join('')}</div>
+  <div class="grades">${gs.map(g => `<div class="gc" style="--c:${GCOL[g]}"><div class="top"><span class="num">${g}</span><div><h3>الصف ${NAMES[g]}</h3><span class="lvl" dir="ltr">${esc(LEVEL[g] || '')}</span></div></div><div class="ps">${links(g)}</div></div>`).join('')}</div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap"><h2 class="sec">طريقتان لاستخدام كل ورقة</h2>
   <div class="feat">
@@ -400,7 +401,7 @@ function paper(p, focus) {
   app.innerHTML = `${dip ? dipCover : sheetOn ? coverSheet : `<section class="ph band" style="--c:${GCOL[p.grade]}"><div class="wrap cover"><div>
   <div class="head"><span class="num">${p.grade}</span><div><p class="eng" dir="ltr" style="text-align:right">${p.subject === 'ar' ? 'Arabic' : 'English'} language test${p.track ? ' · ' + (p.track === 'core' ? 'Core' : 'Elective') : ''} · Grade ${p.grade} · Semester ${p.sem}</p>
   <h1>${esc(paperName(p))}</h1></div></div>
-  <div class="meta"><span><b>${p.time}</b> دقيقة</span><span><b>${p.tasks.length}</b> مهام</span></div>
+  <div class="meta"><span><b>${p.time}</b> دقيقة</span><span><b>${p.tasks.length}</b> مهام</span><span dir="ltr">${esc(LEVEL[p.grade] || '')}</span></div>
   ${modesH}
   </div>
   <div class="mix" aria-label="Marks by skill">${sheet.map(([k, m, c]) => `<div class="sk" style="--k:${c}"><i></i><div><span>${k}</span><b>${m}</b></div></div>`).join('')}<div class="tot"><span>Total</span><span>${p.marks} marks</span></div></div>

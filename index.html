@@ -397,6 +397,14 @@ body.sheet .wprompt table.bp th,body.sheet .wprompt table.bp td{border:1px solid
 #alist td.acts .btn{margin-inline-start:6px}
 .addh{margin-top:40px}
 body.sheet .task.added{margin-top:22px}
+footer .fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:20px 32px;align-items:center}
+footer .fdept{text-align:center;line-height:1.8}
+footer .fdept p{margin:0;max-width:none}
+footer .fdept p:first-child{font-weight:700;color:#fff}
+footer .fcontact{text-align:left;line-height:1.8}
+footer .fcontact p{margin:0;max-width:none}
+footer .fcontact a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:820px){footer .fgrid{grid-template-columns:minmax(0,1fr)}footer .fcontact,footer .fdept{text-align:center}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -406,11 +414,8 @@ body.sheet .task.added{margin-top:22px}
 <nav><a href="#home" id="nav-home">الرئيسية</a><a href="#bank" id="nav-bank">تصفّح البنك</a><a href="#about" id="nav-about">عن المواصفات</a><a href="#admin" id="nav-admin" class="navadm">Admin</a></nav>
 </div></header>
 <main id="app"><section class="band"><div class="wrap"><p>جارٍ التحميل…</p></div></section></main>
-<footer class="band"><div class="wrap" style="text-align:center;line-height:1.9">
-<p style="margin:2px auto;font-weight:700;color:#fff;font-size:15px">المديرية العامة للتعليم بمحافظة الوسطى</p>
-<p style="margin:2px auto;color:#e6f5ee">دائرة التقويم التربوي</p>
-<p style="margin:2px auto;color:#d4ece2">قسم تقويم تعلم مواد العلوم الانسانية و المهارات الفردية</p>
-</div></footer>
+<footer class="band"><div class="wrap fgrid"><div class="fabout"><p><b>بنك المعرفة</b> · مقترح مقدَّم إلى وزارة التعليم، غير معتمد رسميًا بعد. · أوراق تدريبية مبنية على مواصفات الاختبارات في وثيقة تقويم تعلّم الطلبة (SAH). المادة المتاحة الآن: اللغة الإنجليزية للصفوف 5–12، واللغة العربية قريبًا.</p>
+<p>الأسئلة والنصوص من تأليف الموقع، وهي أصلية وغير مأخوذة من الكتب المدرسية، تماشيًا مع شرط استخدام النصوص غير المرئية سابقًا (unseen texts).</p></div><div class="fdept"><p>المديرية العامة للتعليم بمحافظة الوسطى</p><p>دائرة التقويم التربوي</p><p>قسم تقويم تعلم مواد العلوم الانسانية و المهارات الفردية</p></div><div class="fcontact"><p>للإبلاغ عن مشكلة أو للتواصل:</p><p><a href="mailto:hossam9866@moe.om" dir="ltr">hossam9866@moe.om</a></p></div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script src="data/g05.js"></script>
 <script src="data/g06.js"></script>
